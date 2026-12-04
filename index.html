@@ -1,1 +1,14 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=./Word_Rush_Autonome.html"><title>Word Rush</title><a href="./Word_Rush_Autonome.html">Jouer à Word Rush</a></html>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word Rush</title><body style="background:#101b43;color:white;font:18px system-ui;text-align:center;padding:24px">Chargement de Word Rush…<script>
+(async()=>{try{
+const r=await fetch('./Word_Rush_Autonome.html?audiofix=2',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);let html=await r.text();
+if(!html.includes('const WRaudio='))throw Error('Version audio introuvable');
+html=html.replace("const music=new Audio(); music.loop=true; music.preload='auto';","const music=document.createElement('audio'); music.loop=true; music.preload='auto'; music.playsInline=true; music.setAttribute('playsinline',''); document.body.appendChild(music);");
+html=html.replace("if(current!==i||force){music.pause();music.src=tracks[i];current=i;music.currentTime=0;}update();music.play().catch(()=>{el('soundStart').textContent='🎵 Activer le son';});","if(current!==i||force){music.pause();music.src=tracks[i];current=i;music.load();}update();const p=music.play();if(p)p.then(()=>{el('soundStart').textContent='🔊 Musique active';el('audioToggle').title='Musique active';}).catch(err=>{el('soundStart').textContent='🎵 Réessayer le son';el('audioToggle').title=err.name+': '+err.message;const d=el('audioDiagnostic');if(d)d.textContent='Audio : '+err.name+' — '+err.message;});");
+html=html.replace("el('soundStart').onclick=()=>{if(muted){toggle();return;}unlock();menu()};","el('soundStart').onclick=()=>{muted=false;if(musicVol===0){musicVol=.45;el('musicVolume').value=45;}unlock();state='menu';play(0,true);save()};");
+html=html.replace("document.addEventListener('pointerdown',e=>{if(enabled||e.target.closest('#start,#soundStart,#audioToggle'))return;unlock();menu()},{passive:true,capture:true});","document.addEventListener('click',e=>{if(enabled||e.target.closest('#start,#soundStart,#audioToggle'))return;unlock();menu()},{passive:true,capture:true});");
+html=html.replace('id="soundStart" type="button">🎵 Activer le son</button>','id="soundStart" type="button">🎵 Activer le son</button><small id="audioDiagnostic" style="display:block;color:#ffdd75"></small>');
+html=html.replace("musicVol=.45, fxVol=.65","musicVol=.65, fxVol=.65");
+html=html.replaceAll("word-rush-audio-v1","word-rush-audio-v2");
+document.open();document.write(html);document.close();
+}catch(e){document.body.textContent='Impossible de charger le jeu : '+e.message;}})();
+</script></body></html>
