@@ -1,0 +1,2 @@
+Word Rush – édition musicale
+Décompresser. Pour jouer localement ouvrir Word_Rush_Autonome.html. Pour GitHub Pages, transférer tous les fichiers à la racine du dépôt, remplacer les fichiers existants. Ne pas transférer le ZIP. Les records utilisent la même clé locale. Le premier toucher autorise la lecture audio; hors ligne après mise en cache complète. Le lexique de Lettres en vrac / Grammalecte est fourni sous MPL 2.0 dans mots.txt.
