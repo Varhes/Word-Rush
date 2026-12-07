@@ -1,2 +1,2 @@
-Word Rush – édition musicale
-Décompresser. Pour jouer localement ouvrir Word_Rush_Autonome.html. Pour GitHub Pages, transférer tous les fichiers à la racine du dépôt, remplacer les fichiers existants. Ne pas transférer le ZIP. Les records utilisent la même clé locale. Le premier toucher autorise la lecture audio; hors ligne après mise en cache complète. Le lexique de Lettres en vrac / Grammalecte est fourni sous MPL 2.0 dans mots.txt.
+WORD RUSH V16 — Les temples oubliés
+Ouvrir index.html dans un navigateur. Pour GitHub Pages, envoyer tous les fichiers à la racine du dépôt. Les trois temples sont accessibles pour les tests. Les anciens records restent conservés séparément. Musique après interaction. Lexique Lettres en vrac / Grammalecte, MPL 2.0 (voir mots.txt).
